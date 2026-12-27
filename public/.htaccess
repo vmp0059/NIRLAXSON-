@@ -36,6 +36,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^index\.html$ / [R=301,L]
   RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?]
   RewriteCond %{REQUEST_URI} !^/404\.html$
+  # Google Search Console verification file must answer 200 at its exact URL.
+  RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\.html$
   RewriteRule ^ /%1 [R=301,L]
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
